@@ -1,0 +1,1 @@
+No ejecutado: pwsh no está instalado en este Mac. El verificador es un script de PowerShell.
