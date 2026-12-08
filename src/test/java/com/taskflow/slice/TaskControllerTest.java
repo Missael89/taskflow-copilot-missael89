@@ -24,6 +24,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.util.List;
 import java.util.Optional;
 
+import static org.hamcrest.Matchers.nullValue;
 import static org.hamcrest.Matchers.matchesPattern;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -97,6 +98,17 @@ class TaskControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].id").value(7))
                 .andExpect(jsonPath("$[0].title").value("Corregir bug de fechas"));
+    }
+
+    @Test
+    void getUnassignedTasks_retorna200ConIdYAssigneeNulo() throws Exception {
+        when(taskService.sinResponsable()).thenReturn(List.of(
+                tareaSinResponsable(4L, "Escribir tests MockMvc", TaskStatus.TODO)));
+
+        mockMvc.perform(get("/tasks/unassigned"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").value(4))
+                .andExpect(jsonPath("$[0].assigneeId").value(nullValue()));
     }
 
     @Test
@@ -192,6 +204,14 @@ class TaskControllerTest {
 
     private Task tarea(Long id, String title, TaskStatus status) {
         return tareaCon(id, title, status, 1L);
+    }
+
+    private Task tareaSinResponsable(Long id, String title, TaskStatus status) {
+        try {
+            return new Task(id, title, "desc", status, Priority.MED, 1L, null, null);
+        } catch (TaskValidationException e) {
+            throw new IllegalStateException("dato de prueba inválido", e);
+        }
     }
 
     private Task tareaCon(Long id, String title, TaskStatus status, Long projectId) {

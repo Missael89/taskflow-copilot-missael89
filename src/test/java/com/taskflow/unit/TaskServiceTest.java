@@ -181,6 +181,42 @@ class TaskServiceTest {
         }
     }
 
+    @Nested
+    @DisplayName("sinResponsable")
+    class SinResponsable {
+
+        @Test
+        void sinResponsable_filtraYOrdenaPorFechaConNulosAlFinal() {
+            Task sinResponsableEnDiezDias = tareaConFecha(1L, "En diez dias",
+                    TaskStatus.TODO, LocalDate.now().plusDays(10), null);
+            Task conResponsable = tareaConFecha(2L, "Asignada",
+                    TaskStatus.TODO, LocalDate.now().plusDays(1), 5L);
+            Task sinResponsableSinFecha = tareaConFecha(3L, "Sin fecha",
+                    TaskStatus.TODO, null, null);
+            Task sinResponsableEnDosDias = tareaConFecha(4L, "En dos dias",
+                    TaskStatus.TODO, LocalDate.now().plusDays(2), null);
+            when(repository.findAll()).thenReturn(List.of(
+                    sinResponsableEnDiezDias, conResponsable,
+                    sinResponsableSinFecha, sinResponsableEnDosDias));
+
+            List<Task> sinResponsable = service.sinResponsable();
+
+            assertEquals(List.of(4L, 1L, 3L),
+                    sinResponsable.stream().map(Task::getId).toList());
+        }
+
+        @Test
+        void sinResponsable_sinCoincidencias_devuelveListaVacia() {
+            when(repository.findAll()).thenReturn(List.of(
+                    tareaConFecha(1L, "Asignada uno", TaskStatus.TODO,
+                            LocalDate.now().plusDays(1), 5L),
+                    tareaConFecha(2L, "Asignada dos", TaskStatus.IN_PROGRESS,
+                            null, 6L)));
+
+            assertEquals(List.of(), service.sinResponsable());
+        }
+    }
+
     /** Fabrica una Task de rehidratación REAL (dato, no mock). assigneeId null = sin responsable. */
     private Task tarea(Long id, String title, Long assigneeId) {
         return tareaConFecha(id, title, TaskStatus.TODO, null, assigneeId);
