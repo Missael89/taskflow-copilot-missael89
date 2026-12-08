@@ -17,6 +17,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -155,10 +157,40 @@ class TaskServiceTest {
         }
     }
 
+    @Nested
+    @DisplayName("vencidas")
+    class Vencidas {
+
+        @Test
+        void vencidas_devuelveSoloVencidasEnOrdenYExcluyeDoneYSinFecha() {
+            Task masAntigua = tareaConFecha(1L, "Mas antigua", TaskStatus.IN_PROGRESS,
+                    LocalDate.now().minusDays(3));
+            Task masReciente = tareaConFecha(2L, "Mas reciente", TaskStatus.TODO,
+                    LocalDate.now().minusDays(1));
+            Task done = tareaConFecha(3L, "Terminada", TaskStatus.DONE,
+                    LocalDate.now().minusDays(5));
+            Task sinFecha = tareaConFecha(4L, "Sin fecha", TaskStatus.IN_PROGRESS, null);
+            when(repository.findAll()).thenReturn(List.of(sinFecha, done, masReciente, masAntigua));
+
+            List<Task> vencidas = service.vencidas();
+
+            assertEquals(List.of(masAntigua, masReciente), vencidas);
+        }
+    }
+
     /** Fabrica una Task de rehidratación REAL (dato, no mock). assigneeId null = sin responsable. */
     private Task tarea(Long id, String title, Long assigneeId) {
+        return tareaConFecha(id, title, TaskStatus.TODO, null, assigneeId);
+    }
+
+    private Task tareaConFecha(Long id, String title, TaskStatus status, LocalDate dueDate) {
+        return tareaConFecha(id, title, status, dueDate, 5L);
+    }
+
+    private Task tareaConFecha(Long id, String title, TaskStatus status,
+                               LocalDate dueDate, Long assigneeId) {
         try {
-            return new Task(id, title, "desc", TaskStatus.TODO, Priority.MED, PROYECTO, assigneeId, null);
+            return new Task(id, title, "desc", status, Priority.MED, PROYECTO, assigneeId, dueDate);
         } catch (TaskValidationException e) {
             throw new IllegalStateException("dato de prueba inválido", e);
         }
