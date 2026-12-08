@@ -163,18 +163,21 @@ class TaskServiceTest {
 
         @Test
         void vencidas_devuelveSoloVencidasEnOrdenYExcluyeDoneYSinFecha() {
-            Task masAntigua = tareaConFecha(1L, "Mas antigua", TaskStatus.IN_PROGRESS,
-                    LocalDate.now().minusDays(3));
-            Task masReciente = tareaConFecha(2L, "Mas reciente", TaskStatus.TODO,
+            Task vencidaHaceUnDia = tareaConFecha(1L, "Hace un dia", TaskStatus.IN_PROGRESS,
                     LocalDate.now().minusDays(1));
-            Task done = tareaConFecha(3L, "Terminada", TaskStatus.DONE,
-                    LocalDate.now().minusDays(5));
+            Task futura = tareaConFecha(2L, "Futura", TaskStatus.TODO,
+                    LocalDate.now().plusDays(3));
+            Task doneVencida = tareaConFecha(3L, "Terminada", TaskStatus.DONE,
+                    LocalDate.now().minusDays(10));
             Task sinFecha = tareaConFecha(4L, "Sin fecha", TaskStatus.IN_PROGRESS, null);
-            when(repository.findAll()).thenReturn(List.of(sinFecha, done, masReciente, masAntigua));
+            Task vencidaHaceCincoDias = tareaConFecha(5L, "Hace cinco dias", TaskStatus.TODO,
+                    LocalDate.now().minusDays(5));
+            when(repository.findAll()).thenReturn(List.of(
+                    vencidaHaceUnDia, futura, doneVencida, sinFecha, vencidaHaceCincoDias));
 
             List<Task> vencidas = service.vencidas();
 
-            assertEquals(List.of(masAntigua, masReciente), vencidas);
+            assertEquals(List.of(5L, 1L), vencidas.stream().map(Task::getId).toList());
         }
     }
 
