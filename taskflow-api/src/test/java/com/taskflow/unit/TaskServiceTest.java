@@ -17,6 +17,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -152,6 +154,46 @@ class TaskServiceTest {
             assertThrows(TaskNotFoundException.class, () -> service.eliminar(999L));
             // never() + anyLong(): NO se borró nada. (Regla "todos matchers o ninguno": aquí anyLong()).
             verify(repository, never()).deleteById(anyLong());
+        }
+    }
+
+    @Nested
+    @DisplayName("vencidas")
+    class Vencidas {
+
+        @Test
+        void vencidas_devuelveSoloVencidasEnOrden() throws TaskValidationException {
+            Task masVieja = new Task(1L, "Mas vieja", "desc", TaskStatus.IN_PROGRESS,
+                    Priority.MED, PROYECTO, 1L, LocalDate.now().minusDays(5));
+            Task masNueva = new Task(2L, "Mas nueva", "desc", TaskStatus.TODO,
+                    Priority.MED, PROYECTO, 1L, LocalDate.now().minusDays(1));
+            Task done = new Task(3L, "Completada", "desc", TaskStatus.DONE,
+                    Priority.MED, PROYECTO, 1L, LocalDate.now().minusDays(3));
+            Task sinFecha = new Task(4L, "Sin fecha", "desc", TaskStatus.TODO,
+                    Priority.MED, PROYECTO, 1L, null);
+            when(repository.findAll()).thenReturn(List.of(masNueva, sinFecha, done, masVieja));
+
+            List<Task> vencidas = service.vencidas();
+
+            assertEquals(List.of(masVieja, masNueva), vencidas);
+        }
+
+        @Test
+        void vencidas_doneConFechaPasadaNoAparece() throws TaskValidationException {
+            Task done = new Task(1L, "Completada", "desc", TaskStatus.DONE,
+                    Priority.MED, PROYECTO, 1L, LocalDate.now().minusDays(2));
+            when(repository.findAll()).thenReturn(List.of(done));
+
+            assertEquals(List.of(), service.vencidas());
+        }
+
+        @Test
+        void vencidas_sinDueDateNoAparece() throws TaskValidationException {
+            Task sinFecha = new Task(1L, "Sin fecha", "desc", TaskStatus.TODO,
+                    Priority.MED, PROYECTO, 1L, null);
+            when(repository.findAll()).thenReturn(List.of(sinFecha));
+
+            assertEquals(List.of(), service.vencidas());
         }
     }
 
