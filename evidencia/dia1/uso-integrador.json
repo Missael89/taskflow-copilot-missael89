@@ -1,92 +1,94 @@
 {
   "totalPremiumRequestCost": 1,
   "totalUserRequests": 1,
-  "totalNanoAiu": 109260000,
+  "totalNanoAiu": 1984546000,
   "aiCreditsStatus": "complete",
   "tokenDetails": {
     "input": {
-      "tokenCount": 10103
+      "tokenCount": 18
     },
     "cache_read": {
-      "tokenCount": 7680
+      "tokenCount": 196148
     },
     "cache_write": {
-      "tokenCount": 0
+      "tokenCount": 40170
     },
     "output": {
-      "tokenCount": 11
+      "tokenCount": 4897
     }
   },
-  "totalApiDurationMs": 1229,
-  "sessionStartTime": "2026-12-07T21:11:57.726Z",
+  "totalApiDurationMs": 38331,
+  "sessionStartTime": "2026-12-08T22:45:12.344Z",
   "codeChanges": {
-    "linesAdded": 0,
-    "linesRemoved": 0,
-    "filesModifiedCount": 0,
-    "filesModified": []
+    "linesAdded": 185,
+    "linesRemoved": 49,
+    "filesModifiedCount": 1,
+    "filesModified": [
+      "/Users/misaellopezortiz/taskflow-copilot-missael89/docs/ARQUITECTURA.md"
+    ]
   },
   "modelMetrics": {
-    "mai-code-2-flash": {
+    "gpt-5.6-luna": {
       "requests": {
-        "count": 1,
+        "count": 6,
         "cost": 1
       },
       "usage": {
-        "inputTokens": 17783,
-        "outputTokens": 11,
-        "cacheReadTokens": 7680,
-        "cacheWriteTokens": 0,
-        "reasoningTokens": 0
+        "inputTokens": 236336,
+        "outputTokens": 4897,
+        "cacheReadTokens": 196148,
+        "cacheWriteTokens": 40170,
+        "reasoningTokens": 494
       },
-      "cacheExpiresAt": "2026-12-07T21:42:00.920Z",
-      "totalNanoAiu": 109260000,
+      "cacheExpiresAt": "2026-12-08T23:17:01.203Z",
+      "totalNanoAiu": 1984546000,
       "aiCreditsStatus": "complete",
       "tokenDetails": {
         "input": {
-          "tokenCount": 10103
+          "tokenCount": 18
         },
         "cache_read": {
-          "tokenCount": 7680
+          "tokenCount": 196148
         },
         "cache_write": {
-          "tokenCount": 0
+          "tokenCount": 40170
         },
         "output": {
-          "tokenCount": 11
+          "tokenCount": 4897
         }
       }
     }
   },
   "agentMetrics": {
     "main": {
-      "totalApiDurationMs": 1229,
-      "totalNanoAiu": 109260000,
+      "totalApiDurationMs": 38331,
+      "totalNanoAiu": 1984546000,
       "modelMetrics": {
-        "mai-code-2-flash": {
+        "gpt-5.6-luna": {
           "requests": {
-            "count": 1,
+            "count": 6,
             "cost": 1
           },
           "usage": {
-            "inputTokens": 17783,
-            "outputTokens": 11,
-            "cacheReadTokens": 7680,
-            "cacheWriteTokens": 0,
-            "reasoningTokens": 0
+            "inputTokens": 236336,
+            "outputTokens": 4897,
+            "cacheReadTokens": 196148,
+            "cacheWriteTokens": 40170,
+            "reasoningTokens": 494
           },
-          "totalNanoAiu": 109260000,
+          "totalNanoAiu": 1984546000,
           "tokenDetails": {
             "input": {
-              "tokenCount": 10103
+              "tokenCount": 18
             },
             "cache_read": {
-              "tokenCount": 7680
+              "tokenCount": 196148
             },
             "cache_write": {
-              "tokenCount": 0
+              "tokenCount": 40170
             },
             "output": {
-              "tokenCount": 11
+              "tokenCount": 4897
             }
           }
         }
@@ -100,40 +102,40 @@
         "label": "GitHub Copilot",
         "kind": "copilot"
       },
-      "modelId": "mai-code-2-flash",
+      "modelId": "gpt-5.6-luna",
       "metrics": {
         "requests": {
-          "count": 1,
+          "count": 6,
           "cost": 1
         },
         "usage": {
-          "inputTokens": 17783,
-          "outputTokens": 11,
-          "cacheReadTokens": 7680,
-          "cacheWriteTokens": 0,
-          "reasoningTokens": 0
+          "inputTokens": 236336,
+          "outputTokens": 4897,
+          "cacheReadTokens": 196148,
+          "cacheWriteTokens": 40170,
+          "reasoningTokens": 494
         },
-        "totalNanoAiu": 109260000,
+        "totalNanoAiu": 1984546000,
         "aiCreditsStatus": "complete",
         "tokenDetails": {
           "input": {
-            "tokenCount": 10103
+            "tokenCount": 18
           },
           "cache_read": {
-            "tokenCount": 7680
+            "tokenCount": 196148
           },
           "cache_write": {
-            "tokenCount": 0
+            "tokenCount": 40170
           },
           "output": {
-            "tokenCount": 11
+            "tokenCount": 4897
           }
         }
       },
-      "modelDisplayName": "MAI Code 2 Flash"
+      "modelDisplayName": "GPT-5.6 Luna"
     }
   ],
-  "currentModel": "mai-code-2-flash",
-  "lastCallInputTokens": 17783,
-  "lastCallOutputTokens": 11
+  "currentModel": "gpt-5.6-luna",
+  "lastCallInputTokens": 52817,
+  "lastCallOutputTokens": 121
 }
