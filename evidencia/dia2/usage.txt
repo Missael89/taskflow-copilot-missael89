@@ -1,0 +1,10 @@
+pbpaste > evidencia/dia2/usage.txt
+
+printf '\n%s\n' '--- al empezar el dia (MP-2) ---' >> evidencia/dia2/usage.txt
+
+cat "$HOME/usage-dia2-inicio.txt" >> evidencia/dia2/usage.txt
+
+grep -niE '[0-9]+ / [0-9,]+ AIC' evidencia/dia2/usage.txt
+--- al empezar el dia (MP-2) ---
+Plan       ■■■■■■■■■■■■■■■■■■■■ 0% used • resets in 23 days
+           12 / 1,500 AIC
