@@ -1,5 +1,6 @@
 package com.taskflow.service;
 
+import com.taskflow.dto.ProjectProgressResponse;
 import com.taskflow.dto.ProjectRequest;
 import com.taskflow.dto.ProjectSummaryResponse;
 import com.taskflow.exception.ProjectNotFoundException;
@@ -15,6 +16,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -78,6 +80,24 @@ public class ProjectService {
         tareas.forEach(t -> porEstado.merge(t.getStatus(), 1L, Long::sum));
         long vencidas = tareas.stream().filter(Task::estaVencida).count();
         return ProjectMapper.aResumen(proyecto, tareas.size(), porEstado, vencidas);
+    }
+
+    /**
+     * Avance de cada proyecto, ordenado por id ascendente: total de tareas, terminadas (DONE) y
+     * porcentaje con un decimal. Sin tareas -> 0.0 (no se divide entre cero). El porcentaje se calcula
+     * con double como Math.round(doneTasks * 1000.0 / total) / 10.0 para evitar la división entera.
+     */
+    public List<ProjectProgressResponse> progresoPorProyecto() {
+        return projectRepository.findAll().stream()
+                .sorted(Comparator.comparing(Project::getId))
+                .map(proyecto -> {
+                    List<Task> tareas = taskRepository.findByProjectId(proyecto.getId());
+                    long total = tareas.size();
+                    long terminadas = tareas.stream().filter(t -> t.getStatus() == TaskStatus.DONE).count();
+                    double porcentaje = total == 0 ? 0.0 : Math.round(terminadas * 1000.0 / total) / 10.0;
+                    return ProjectMapper.aProgreso(proyecto, total, terminadas, porcentaje);
+                })
+                .toList();
     }
 
     /**
