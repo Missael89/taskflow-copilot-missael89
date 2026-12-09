@@ -1,5 +1,6 @@
 package com.taskflow.mapper;
 
+import com.taskflow.dto.ProjectProgressResponse;
 import com.taskflow.dto.ProjectResponse;
 import com.taskflow.dto.ProjectSummaryResponse;
 import com.taskflow.model.Project;
@@ -24,6 +25,13 @@ public final class ProjectMapper {
     public static ProjectSummaryResponse aResumen(Project p, long total,
                                                   Map<TaskStatus, Long> porEstado, long vencidas) {
         return new ProjectSummaryResponse(p.getId(), p.getName(), total, porEstado, vencidas);
+    }
+
+    /** Conteos y porcentaje ya calculados por el service -> DTO de GET /reports/progress. */
+    public static ProjectProgressResponse aProgreso(Project proyecto, long totalTasks, long doneTasks,
+                                                    double percentDone) {
+        return new ProjectProgressResponse(proyecto.getId(), proyecto.getName(), totalTasks, doneTasks,
+                percentDone);
     }
 
     /** Entidad -> DTO de salida. ownerId sale directo del campo (sin puente por objeto). */
