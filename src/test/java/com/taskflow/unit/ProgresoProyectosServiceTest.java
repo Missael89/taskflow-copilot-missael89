@@ -20,6 +20,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.when;
 
 /** Unit de ProjectService.progresoPorProyecto: sin Spring, repositorios mockeados, tareas reales. */
@@ -39,21 +40,48 @@ class ProgresoProyectosServiceTest {
     private ProjectService service;
 
     @Test
-    void progresoPorProyecto_calculaPorcentajeRedondeaYOrdena() throws TaskValidationException {
+    void progresoPorProyecto_ordenaPorIdAscendente() {
         when(projectRepository.findAll()).thenReturn(List.of(
                 new Project(3L, "Tres", "d", 1L, null),
                 new Project(1L, "Uno", "d", 1L, null),
                 new Project(2L, "Dos", "d", 1L, null)));
-        when(taskRepository.findByProjectId(1L)).thenReturn(tareas(1L, 5, 1));
-        when(taskRepository.findByProjectId(2L)).thenReturn(tareas(2L, 3, 1));
-        when(taskRepository.findByProjectId(3L)).thenReturn(List.of());
+        when(taskRepository.findByProjectId(anyLong())).thenReturn(List.of());
 
         List<ProjectProgressResponse> r = service.progresoPorProyecto();
 
         assertEquals(List.of(1L, 2L, 3L), r.stream().map(ProjectProgressResponse::projectId).toList());
-        assertEquals(new ProjectProgressResponse(1L, "Uno", 5, 1, 20.0), r.get(0));
-        assertEquals(new ProjectProgressResponse(2L, "Dos", 3, 1, 33.3), r.get(1));
-        assertEquals(new ProjectProgressResponse(3L, "Tres", 0, 0, 0.0), r.get(2));
+    }
+
+    @Test
+    void progresoPorProyecto_calculaPorcentaje() throws TaskValidationException {
+        when(projectRepository.findAll()).thenReturn(List.of(new Project(1L, "Uno", "d", 1L, null)));
+        when(taskRepository.findByProjectId(1L)).thenReturn(tareas(1L, 5, 1));
+
+        assertEquals(new ProjectProgressResponse(1L, "Uno", 5, 1, 20.0), service.progresoPorProyecto().get(0));
+    }
+
+    @Test
+    void progresoPorProyecto_redondeaAUnDecimal() throws TaskValidationException {
+        when(projectRepository.findAll()).thenReturn(List.of(new Project(2L, "Dos", "d", 1L, null)));
+        when(taskRepository.findByProjectId(2L)).thenReturn(tareas(2L, 3, 1));
+
+        assertEquals(33.3, service.progresoPorProyecto().get(0).percentDone());
+    }
+
+    @Test
+    void progresoPorProyecto_unoDeOchoDa12punto5() throws TaskValidationException {
+        when(projectRepository.findAll()).thenReturn(List.of(new Project(4L, "Cuatro", "d", 1L, null)));
+        when(taskRepository.findByProjectId(4L)).thenReturn(tareas(4L, 8, 1));
+
+        assertEquals(12.5, service.progresoPorProyecto().get(0).percentDone());
+    }
+
+    @Test
+    void progresoPorProyecto_sinTareasDaCero() {
+        when(projectRepository.findAll()).thenReturn(List.of(new Project(3L, "Tres", "d", 1L, null)));
+        when(taskRepository.findByProjectId(3L)).thenReturn(List.of());
+
+        assertEquals(new ProjectProgressResponse(3L, "Tres", 0, 0, 0.0), service.progresoPorProyecto().get(0));
     }
 
     private List<Task> tareas(Long projectId, int total, int terminadas) throws TaskValidationException {

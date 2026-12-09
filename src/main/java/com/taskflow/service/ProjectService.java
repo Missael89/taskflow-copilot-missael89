@@ -85,7 +85,7 @@ public class ProjectService {
     /**
      * Avance de cada proyecto, ordenado por id ascendente: total de tareas, terminadas (DONE) y
      * porcentaje con un decimal. Sin tareas -> 0.0 (no se divide entre cero). El porcentaje se calcula
-     * con double (doneTasks * 100.0 / total) para evitar la división entera.
+     * con double como Math.round(doneTasks * 1000.0 / total) / 10.0 para evitar la división entera.
      */
     public List<ProjectProgressResponse> progresoPorProyecto() {
         return projectRepository.findAll().stream()
