@@ -12,7 +12,7 @@
 
 - **URL del PR (mergeado):** `https://github.com/Missael89/taskflow-copilot-missael89/pull/6`
 - **Commit del merge en `main`:** `b93c839 (HEAD -> main, origin/main, origin/HEAD) Merge pull request #6 from Missael89/feature/progress`
-- **Comentarios de Copilot code review:** `1`
+- **Comentarios de Copilot code review:** `0`
 
 ## 3. Cómo lo hice
 
